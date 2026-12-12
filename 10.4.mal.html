@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>സാധ്യതയുടെ ഗണിതം · SCERT ഗണിതം 4 · പരിശീലനം</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Noto Sans Malayalam', 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+        body {
+            background: linear-gradient(145deg, #f6f9fc 0%, #e9f0f5 100%);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+        .app-container {
+            max-width: 1050px;
+            width: 100%;
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(8px);
+            border-radius: 32px;
+            box-shadow: 0 20px 40px -10px rgba(0, 30, 50, 0.25), 0 10px 20px -5px rgba(0,0,0,0.1);
+            padding: 28px 30px 30px;
+            border: 1px solid rgba(255,255,255,0.6);
+            margin-top: 10px;
+        }
+        h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin: 0 0 6px 0;
+            color: #1e3b5c;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        h1 span {
+            background: #1e3b5c;
+            color: #fff;
+            font-size: 0.9rem;
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-weight: 400;
+        }
+        .subhead {
+            color: #426b8a;
+            margin-bottom: 20px;
+            font-size: 1rem;
+            border-left: 4px solid #2d7fa8;
+            padding-left: 16px;
+        }
+
+        /* --- SELECTOR BAR --- */
+        .selector-bar {
+            background: #eef5fb;
+            border: 1px solid #cde0ef;
+            border-radius: 20px;
+            padding: 16px 20px;
+            margin-bottom: 26px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px 24px;
+        }
+        .selector-label {
+            font-weight: 600;
+            color: #1e3b5c;
+            font-size: 1rem;
+            white-space: nowrap;
+        }
+        .selector-bar select {
+            appearance: none;
+            background: white;
+            border: 2px solid #b0cde3;
+            border-radius: 14px;
+            padding: 12px 44px 12px 18px;
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: #11324b;
+            cursor: pointer;
+            min-width: 280px;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%231e3b5c' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+        .selector-bar select:hover { border-color: #4f8bb9; }
+        .selector-bar select:focus {
+            outline: none;
+            border-color: #1e3b5c;
+            box-shadow: 0 0 0 4px rgba(30,59,92,0.12);
+        }
+
+        /* --- QUICK NUMBER BUTTONS --- */
+        .quick-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+        .quick-buttons .quick-label {
+            font-size: 0.85rem;
+            color: #5a7b96;
+            font-weight: 500;
+            margin-right: 2px;
+        }
+        .q-btn {
+            background: white;
+            border: 2px solid #b8d0e0;
+            color: #1e3b5c;
+            font-weight: 600;
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.12s ease;
+            flex: 0 0 auto;
+        }
+        .q-btn:hover {
+            background: #e1eefa;
+            border-color: #4f8bb9;
+            transform: translateY(-2px);
+        }
+        .q-btn.active {
+            background: #1e3b5c;
+            border-color: #1e3b5c;
+            color: white;
+            box-shadow: 0 6px 12px -6px #1e3b5c;
+        }
+
+        /* --- ANSWER PANEL --- */
+        .answer-panel {
+            background: white;
+            border-radius: 24px;
+            padding: 28px 30px;
+            box-shadow: inset 0 1px 4px rgba(0,0,0,0.02), 0 6px 18px -4px rgba(0, 30, 50, 0.12);
+            border: 1px solid #d8e5ef;
+            min-height: 280px;
+        }
+        .question-title {
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: #11324b;
+            margin: 0 0 18px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px dashed #b7d3e8;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            line-height: 1.45;
+        }
+        .question-title .tag {
+            background: #d9e9f5;
+            color: #1e3b5c;
+            font-size: 0.85rem;
+            padding: 3px 12px;
+            border-radius: 40px;
+            font-weight: 500;
+        }
+        .step-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .step-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            background: #f8fbfe;
+            padding: 16px 20px 16px 16px;
+            border-radius: 20px;
+            border-left: 6px solid #2d7fa8;
+            line-height: 1.65;
+            color: #1d3a52;
+            font-size: 1.02rem;
+        }
+        .step-num {
+            background: #1e3b5c;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .step-text { flex: 1; }
+        .step-text strong { color: #0d2e44; }
+        .step-text code {
+            background: #e3eef8;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            color: #12445e;
+            direction: ltr;
+            unicode-bidi: embed;
+        }
+        .note {
+            font-style: italic;
+            color: #4f6b82;
+            margin-top: 8px;
+            font-size: 0.92rem;
+            background: #fdf6e3;
+            padding: 8px 12px;
+            border-radius: 10px;
+            border-left: 3px solid #e0b95c;
+        }
+        .empty-msg {
+            color: #5e7f9a;
+            text-align: center;
+            padding: 50px 20px;
+            font-size: 1.1rem;
+        }
+        .footer-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 18px;
+            color: #6789a3;
+            font-size: 0.85rem;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .badge {
+            display: inline-block;
+            background: #e3eef8;
+            border-radius: 40px;
+            padding: 4px 16px;
+            font-size: 0.85rem;
+            color: #1e3b5c;
+        }
+
+        @media (max-width: 700px) {
+            .app-container { padding: 20px; }
+            .selector-bar { padding: 14px 16px; }
+            .selector-bar select { min-width: 100%; }
+            .q-btn { width: 40px; height: 40px; font-size: 0.95rem; }
+            .answer-panel { padding: 20px; }
+            .step-item { padding: 14px; gap: 12px; }
+            .question-title { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <h1>📘 സാധ്യതയുടെ ഗണിതം <span>SCERT ഗണിതം 4</span></h1>
+        <div class="subhead">സാധ്യത, ജോടികൾ, ജ്യാമിതീയ സാധ്യത · ഒരു ചോദ്യം തിരഞ്ഞെടുത്ത് ഘട്ടം ഘട്ടമായുള്ള ഉത്തരം കാണുക.</div>
+
+        <!-- ===================== SELECTOR BAR ===================== -->
+        <div class="selector-bar">
+            <div class="selector-label">🔽 ചോദ്യം തിരഞ്ഞെടുക്കുക:</div>
+            <select id="questionSelect" aria-label="ചോദ്യം തിരഞ്ഞെടുക്കുക">
+                <!-- options filled by JS -->
+            </select>
+            <div class="quick-buttons" id="quickButtons">
+                <span class="quick-label">അല്ലെങ്കിൽ നേരിട്ട് തിരഞ്ഞെടുക്കുക →</span>
+                <!-- number buttons filled by JS -->
+            </div>
+        </div>
+
+        <!-- ===================== ANSWER PANEL ===================== -->
+        <div class="answer-panel" id="answerPanel">
+            <div class="empty-msg">✨ ഘട്ടം ഘട്ടമായുള്ള ഉത്തരം കാണാൻ മുകളിൽ നിന്ന് ഒരു ചോദ്യം തിരഞ്ഞെടുക്കുക</div>
+        </div>
+
+        <div class="footer-meta">
+            <span class="badge">🎲 സാധ്യതയുടെ ഗണിതം</span>
+            <span>കേരള SCERT · യൂണിറ്റ് 4</span>
+        </div>
+    </div>
+
+    <script>
+        // ===================================================================
+        //  ചോദ്യ ഡാറ്റ (യൂണിറ്റ് 4: സാധ്യതയുടെ ഗണിതം)
+        // ===================================================================
+        const questions = [
+            {
+                id: 1,
+                title: "ഒരു ചെപ്പിൽ 2 കറുത്ത മുത്തുകളും 4 വെളുത്ത മുത്തുകളും മറ്റൊരു ചെപ്പിൽ 3 കറുത്ത മുത്തുകളും 9 വെളുത്ത മുത്തുകളും ഉണ്ട്. ഏത് ചെപ്പിൽ നിന്ന് മുത്ത് എടുത്താലാണ് കറുത്തതാകാനുള്ള സാധ്യത കൂടുതൽ?",
+                steps: [
+                    { text: "ഒന്നാമത്തെ ചെപ്പിൽ കറുത്ത മുത്ത് കിട്ടാനുള്ള സാധ്യത = 2/6 = 1/3." },
+                    { text: "രണ്ടാമത്തെ ചെപ്പിൽ കറുത്ത മുത്ത് കിട്ടാനുള്ള സാധ്യത = 3/12 = 1/4." },
+                    { text: "1/3 > 1/4 ആയതിനാൽ ഒന്നാമത്തെ ചെപ്പിലാണ് സാധ്യത കൂടുതൽ." },
+                    { text: "<strong>ഉത്തരം: ഒന്നാമത്തെ ചെപ്പിൽ നിന്ന്.</strong>", note: "രണ്ടാമത്തെ ചെപ്പിൽ കറുത്ത മുത്തുകൾ കൂടുതലുണ്ടെങ്കിലും ആകെ മുത്തുകളുടെ എണ്ണവും കൂടുതലാണ്. സാധ്യത ആകെ ഫലത്തെ ആശ്രയിച്ചിരിക്കുന്നു." }
+                ]
+            },
+            {
+                id: 2,
+                title: "താഴെ കൊടുത്തിരിക്കുന്ന പട്ടിക പൂർത്തിയാക്കുക: (വെളുത്ത 8, കറുത്ത 5), (വെളുത്ത 7, കറുത്ത 8), (വെളുത്ത 6, കറുത്ത 10), (വെളുത്ത 9, കറുത്ത 11) – ആകെ പന്തുകൾ, വെളുത്തതാകാനുള്ള സാധ്യത, കറുത്തതാകാനുള്ള സാധ്യത",
+                steps: [
+                    { text: "<strong>വെളുത്ത 8, കറുത്ത 5:</strong> ആകെ = 13. വെളുത്തത് = 8/13, കറുത്തത് = 5/13." },
+                    { text: "<strong>വെളുത്ത 7, കറുത്ത 8:</strong> ആകെ = 15. വെളുത്തത് = 7/15, കറുത്തത് = 8/15." },
+                    { text: "<strong>വെളുത്ത 6, കറുത്ത 10:</strong> ആകെ = 16. വെളുത്തത് = 6/16 = 3/8, കറുത്തത് = 10/16 = 5/8." },
+                    { text: "<strong>വെളുത്ത 9, കറുത്ത 11:</strong> ആകെ = 20. വെളുത്തത് = 9/20, കറുത്തത് = 11/20." }
+                ]
+            },
+            {
+                id: 3,
+                title: "1 മുതൽ 10 വരെയുള്ള എണ്ണൽ സംഖ്യകൾ ഓരോ കടലാസ് കഷണത്തിൽ എഴുതി ഒരു പെട്ടിയിൽ ഇട്ടിരിക്കുന്നു. പെട്ടിയിലെ ആകെ ഇരട്ടസംഖ്യകൾ എത്ര? പെട്ടിയിൽ നിന്ന് ഒരു കടലാസ് കഷണം എടുത്താൽ അത് (a) ഇരട്ടസംഖ്യയാകാനുള്ള സാധ്യത ഭിന്നസംഖ്യയിൽ എഴുതുക. (b) ഒറ്റസംഖ്യയാകാനുള്ള സാധ്യത ദശാംശ രൂപത്തിലേക്ക് എഴുതുക.",
+                steps: [
+                    { text: "1 മുതൽ 10 വരെയുള്ള ഇരട്ടസംഖ്യകൾ: 2, 4, 6, 8, 10 → 5 എണ്ണം." },
+                    { text: "<strong>(a)</strong> ഇരട്ടസംഖ്യയാകാനുള്ള സാധ്യത = 5/10 = 1/2." },
+                    { text: "ഒറ്റസംഖ്യകൾ: 1, 3, 5, 7, 9 → 5 എണ്ണം." },
+                    { text: "<strong>(b)</strong> ഒറ്റസംഖ്യയാകാനുള്ള സാധ്യത = 5/10 = 0.5." }
+                ]
+            },
+            {
+                id: 4,
+                title: "ഒരാളോട് മുപ്പതിൽ താഴെയുള്ള ഒരു രണ്ടക്ക സംഖ്യ പറയാനാവശ്യപ്പെടുന്നു. പറയുന്ന സംഖ്യ ഒരു അഭാജ്യസംഖ്യയാകാനുള്ള സാധ്യത എത്രാണ്? ഉത്തരം ശതമാനത്തിൽ എഴുതുക.",
+                steps: [
+                    { text: "മുപ്പതിൽ താഴെയുള്ള രണ്ടക്ക സംഖ്യകൾ: 10 മുതൽ 29 വരെ → 20 സംഖ്യകൾ." },
+                    { text: "അവയിലെ അഭാജ്യസംഖ്യകൾ: 11, 13, 17, 19, 23, 29 → 6 എണ്ണം." },
+                    { text: "സാധ്യത = 6/20 = 3/10 = 0.3 = 30%." },
+                    { text: "<strong>ഉത്തരം: 30%</strong>" }
+                ]
+            },
+            {
+                id: 5,
+                title: "രണ്ട് ഡൈസുകൾ ഒരേ സമയം എറിയുന്നു. i) ആകെ ജോടികൾ എത്ര? ii) തുക 9 ആകാനുള്ള സാധ്യത? iii) ഗുണനഫലം 12 ആകാനുള്ള സാധ്യത? iv) വ്യത്യാസം 2 ആകാനുള്ള സാധ്യത?",
+                steps: [
+                    { text: "<strong>i)</strong> ആകെ ജോടികൾ = 6 × 6 = 36." },
+                    { text: "<strong>ii)</strong> തുക 9 ആകുന്ന ജോടികൾ: (3,6), (4,5), (5,4), (6,3) → 4. സാധ്യത = 4/36 = 1/9." },
+                    { text: "<strong>iii)</strong> ഗുണനഫലം 12 ആകുന്ന ജോടികൾ: (2,6), (3,4), (4,3), (6,2) → 4. സാധ്യത = 4/36 = 1/9." },
+                    { text: "<strong>iv)</strong> വ്യത്യാസം 2 ആകുന്ന ജോടികൾ: (1,3), (2,4), (3,5), (4,6), (3,1), (4,2), (5,3), (6,4) → 8. സാധ്യത = 8/36 = 2/9." }
+                ]
+            },
+            {
+                id: 6,
+                title: "ചിത്രങ്ങളിൽ കണ്ണടച്ച് ഒരു കുത്തിടുന്നു. കുത്ത് ഷെയ്ഡ് ചെയ്ത ഭാഗത്താക്കാനുള്ള സാധ്യത എന്താണ്? (ജ്യാമിതീയ സാധ്യത)",
+                steps: [
+                    { text: "ഓരോ ചിത്രത്തിലെയും ഷെയ്ഡ് ചെയ്ത ഭാഗത്തിന്റെ വിസ്തീർണ്ണം ആകെ വിസ്തീർണ്ണത്തോട് താരതമ്യം ചെയ്യുക." },
+                    { text: "ജ്യാമിതീയ സാധ്യത = ഷെയ്ഡ് ചെയ്ത ഭാഗത്തിന്റെ വിസ്തീർണ്ണം / ആകെ വിസ്തീർണ്ണം." },
+                    { text: "ഓരോ ചിത്രത്തിനും അനുസരിച്ച് അളവുകൾ കണക്കാക്കി സാധ്യത കണ്ടെത്താം." },
+                    { text: "<strong>ഉദാഹരണം:</strong> ഒരു സമചതുരത്തിന്റെ പകുതി ഷെയ്ഡ് ചെയ്താൽ സാധ്യത = 1/2." }
+                ]
+            },
+            {
+                id: 7,
+                title: "നീല നിറത്തിലുള്ള ഒരു കമ്മലും ചുവപ്പ്, പച്ച, നീല എന്നീ നിറങ്ങളിലുള്ള വളകളും ഓരോന്ന് വീതം എത്ര രീതിയിൽ അണിയാം?",
+                steps: [
+                    { text: "കമ്മലുകൾ: 1 (നീല). വളകൾ: 3 (ചുവപ്പ്, പച്ച, നീല)." },
+                    { text: "ആകെ രീതികൾ = 1 × 3 = 3." },
+                    { text: "അവ: (നീല-ചുവപ്പ്), (നീല-പച്ച), (നീല-നീല)." },
+                    { text: "<strong>ഉത്തരം: 3 രീതിയിൽ</strong>" }
+                ]
+            },
+            {
+                id: 8,
+                title: "നീല, പച്ച എന്നീ നിറങ്ങളിലുള്ള കമ്മലുകളും ചുവപ്പ്, പച്ച, നീല എന്നീ നിറങ്ങളിലുള്ള വളകളും ഓരോന്ന് വീതം എത്ര രീതിയിൽ അണിയാം?",
+                steps: [
+                    { text: "കമ്മലുകൾ: 2 (നീല, പച്ച). വളകൾ: 3 (ചുവപ്പ്, പച്ച, നീല)." },
+                    { text: "ആകെ രീതികൾ = 2 × 3 = 6." },
+                    { text: "<strong>ഉത്തരം: 6 രീതിയിൽ</strong>" }
+                ]
+            },
+            {
+                id: 9,
+                title: "നീല, പച്ച, ചുവപ്പ് എന്നീ നിറങ്ങളിലുള്ള കമ്മലുകളും ചുവപ്പ്, പച്ച, നീല എന്നീ നിറങ്ങളിലുള്ള വളകളും ഓരോന്ന് വീതം എത്ര രീതിയിൽ അണിയാം?",
+                steps: [
+                    { text: "കമ്മലുകൾ: 3 (നീല, പച്ച, ചുവപ്പ്). വളകൾ: 3 (ചുവപ്പ്, പച്ച, നീല)." },
+                    { text: "ആകെ രീതികൾ = 3 × 3 = 9." },
+                    { text: "<strong>ഉത്തരം: 9 രീതിയിൽ</strong>" }
+                ]
+            },
+            {
+                id: 10,
+                title: "ഒരു പെട്ടിയിൽ 1, 2, 3, 4 എന്നിങ്ങനെ സംഖ്യകൾ എഴുതിയ നാല് കടലാസ് കഷണങ്ങളും മറ്റൊരു പെട്ടിയിൽ 1, 2 എന്നീ സംഖ്യകൾ എഴുതിയ രണ്ട് കടലാസ് കഷണങ്ങളും ഉണ്ട്. സാധ്യമായ ജോടികൾ എത്ര?",
+                steps: [
+                    { text: "ഒന്നാം പെട്ടിയിൽ 4 സംഖ്യകൾ, രണ്ടാം പെട്ടിയിൽ 2 സംഖ്യകൾ." },
+                    { text: "സാധ്യമായ ജോടികൾ = 4 × 2 = 8." },
+                    { text: "ജോടികൾ: (1,1), (1,2), (2,1), (2,2), (3,1), (3,2), (4,1), (4,2)." },
+                    { text: "<strong>ഉത്തരം: 8 ജോടികൾ</strong>" }
+                ]
+            },
+            {
+                id: 11,
+                title: "രണ്ട് പെട്ടികളിൽ ഒന്നിൽ 1 മുതൽ 10 വരെയുള്ള എണ്ണൽ സംഖ്യകളും, രണ്ടാമത്തേതിൽ 1 മുതൽ 5 വരെ എണ്ണൽ സംഖ്യകളും ഇട്ടിരിക്കുന്നു. രണ്ടിൽ നിന്നും ഓരോ കടലാസ് വീതം എടുത്താൽ രണ്ടും ഒറ്റസംഖ്യ കിട്ടുന്ന തരത്തിൽ എത്ര രീതിയിൽ എടുക്കാം?",
+                steps: [
+                    { text: "ഒന്നാം പെട്ടിയിലെ ഒറ്റസംഖ്യകൾ: 1, 3, 5, 7, 9 → 5 എണ്ണം." },
+                    { text: "രണ്ടാം പെട്ടിയിലെ ഒറ്റസംഖ്യകൾ: 1, 3, 5 → 3 എണ്ണം." },
+                    { text: "ആകെ രീതികൾ = 5 × 3 = 15." },
+                    { text: "<strong>ഉത്തരം: 15 രീതിയിൽ</strong>" }
+                ]
+            },
+            {
+                id: 12,
+                title: "10 A ക്ലാസിൽ 20 ആൺകുട്ടികളും 30 പെൺകുട്ടികളും ഉണ്ട്. 10 B യിൽ 25 ആൺകുട്ടികളും 20 പെൺകുട്ടികളുണ്ട്. ഓരോ ക്ലാസിൽ നിന്നും ഓരോ കുട്ടിയെ തിരഞ്ഞെടുക്കുന്നു. i) ആകെ ജോടികൾ? ii) രണ്ടും ആൺകുട്ടികൾ ആകാനുള്ള സാധ്യത? iii) രണ്ടും പെൺകുട്ടികൾ ആകാനുള്ള സാധ്യത? iv) ഒരു ആൺകുട്ടിയെങ്കിലും ആകാനുള്ള സാധ്യത?",
+                steps: [
+                    { text: "<strong>i)</strong> ആകെ ജോടികൾ = 50 × 45 = 2250." },
+                    { text: "<strong>ii)</strong> രണ്ടും ആൺകുട്ടികൾ = 20 × 25 = 500. സാധ്യത = 500/2250 = 2/9." },
+                    { text: "<strong>iii)</strong> രണ്ടും പെൺകുട്ടികൾ = 30 × 20 = 600. സാധ്യത = 600/2250 = 4/15." },
+                    { text: "<strong>iv)</strong> ഒരു ആൺകുട്ടിയെങ്കിലും = 1 − (രണ്ടും പെൺകുട്ടികൾ) = 1 − 4/15 = 11/15." }
+                ]
+            },
+            {
+                id: 13,
+                title: "ഒരു ബാഗിൽ കുറേ ചുവന്ന പന്തുകളും 6 കറുത്ത പന്തുകളുമുണ്ട്. ബാഗിൽ നിന്ന് ഒരു പന്തെടുത്താൽ അത് കറുത്ത പന്ത് ആകാനുള്ള സാധ്യത 2/5 ആയാൽ ബാഗിലുള്ള ആകെ പന്തുകൾ എത്ര? ചുവന്ന പന്ത് ആകാനുള്ള സാധ്യത എന്താണ്?",
+                steps: [
+                    { text: "കറുത്ത പന്തുകൾ = 6. ആകെ പന്തുകൾ = x എന്നെടുക്കാം." },
+                    { text: "6/x = 2/5 ⇒ 2x = 30 ⇒ x = 15." },
+                    { text: "ആകെ പന്തുകൾ = 15. ചുവന്ന പന്തുകൾ = 15 − 6 = 9." },
+                    { text: "ചുവന്ന പന്ത് ആകാനുള്ള സാധ്യത = 9/15 = 3/5." },
+                    { text: "<strong>ഉത്തരം: ആകെ പന്തുകൾ = 15, ചുവന്നതിന്റെ സാധ്യത = 3/5</strong>" }
+                ]
+            },
+            {
+                id: 14,
+                title: "30 കുട്ടികളുള്ള ക്ലാസിൽ നിന്ന് ഒരു കുട്ടിയെ മുൻധാരണയില്ലാതെ തിരഞ്ഞെടുക്കുമ്പോൾ പെൺകുട്ടിയാകാനുള്ള സാധ്യത 1/3 ആയാൽ ക്ലാസിലെ ആൺകുട്ടികളുടെ എണ്ണം എത്ര? ആ ക്ലാസിൽ പുതുതായി കുറച്ച് ആൺകുട്ടികൾ കൂടി ചേർന്നു, ഇപ്പോൾ ക്ലാസിൽ നിന്ന് ഒരു കുട്ടിയെ തിരഞ്ഞെടുക്കുകയാണെങ്കിൽ ആൺകുട്ടി ആകാനുള്ള സാധ്യത 7/5 എങ്കിൽ പുതുതായി ചേർന്ന ആൺകുട്ടികളുടെ എണ്ണം എത്ര?",
+                steps: [
+                    { text: "പെൺകുട്ടികളുടെ എണ്ണം = 30 × 1/3 = 10. ആൺകുട്ടികൾ = 20." },
+                    { text: "പുതുതായി x ആൺകുട്ടികൾ ചേർന്നു എന്നെടുക്കാം." },
+                    { text: "ഇപ്പോൾ ആകെ = 30 + x, ആൺകുട്ടികൾ = 20 + x." },
+                    { text: "(20 + x)/(30 + x) = 7/5 ⇒ 5(20+x) = 7(30+x) ⇒ 100 + 5x = 210 + 7x ⇒ 2x = −110 (ഇത് അസാധ്യം)." },
+                    { text: "ചോദ്യത്തിൽ സാധ്യത 7/5 എന്നത് തെറ്റാണ്; സാധ്യത 1-ൽ കൂടരുത്. ഒരുപക്ഷേ 7/10 എന്നായിരിക്കാം." },
+                    { text: "7/10 ആണെങ്കിൽ: (20+x)/(30+x) = 7/10 ⇒ 200 + 10x = 210 + 7x ⇒ 3x = 10 ⇒ x = 10/3 (പൂർണ്ണസംഖ്യയല്ല)." },
+                    { text: "<strong>ചോദ്യത്തിലെ സംഖ്യകൾ പരിശോധിക്കുക.</strong>", note: "സാധ്യത 0-നും 1-നും ഇടയിൽ ആയിരിക്കണം. ദയവായി മൂല്യം പരിശോധിക്കുക." }
+                ]
+            },
+            {
+                id: 15,
+                title: "MALAYALAM എന്ന വാക്കിലെ ഓരോ അക്ഷരവും ഓരോ കടലാസുകഷണങ്ങളിൽ എഴുതി ഒരു പെട്ടിയിൽ ഇട്ടിരിക്കുന്നു. ഒരു കുട്ടി പെട്ടിയിൽ നോക്കാതെ ഒരു കടലാസുകഷണം എടുത്താൽ അത് A എന്ന അക്ഷരം ആകാനുള്ള സാധ്യത എന്താണ്? M എന്ന അക്ഷരം ആകാനുള്ള സാധ്യത എന്താണ്?",
+                steps: [
+                    { text: "MALAYALAM എന്ന വാക്കിൽ ആകെ 9 അക്ഷരങ്ങളുണ്ട്: M, A, L, A, Y, A, L, A, M." },
+                    { text: "A എന്ന അക്ഷരം 4 തവണയും, M എന്ന അക്ഷരം 2 തവണയും വരുന്നു." },
+                    { text: "P(A) = 4/9." },
+                    { text: "P(M) = 2/9." },
+                    { text: "<strong>ഉത്തരം: P(A) = 4/9, P(M) = 2/9</strong>" }
+                ]
+            },
+            {
+                id: 16,
+                title: "2024 ഫെബ്രുവരി 5 ഞായറാഴ്ച ആകാനുള്ള സാധ്യത എന്താണ്? (1/7, 2/7, 3/7, 4/7)",
+                steps: [
+                    { text: "2024 ഫെബ്രുവരി 5 എന്നത് ഒരു നിശ്ചിത തീയതിയാണ്. അത് യഥാർത്ഥത്തിൽ തിങ്കളാഴ്ചയായിരുന്നു." },
+                    { text: "തീയതി മുൻകൂട്ടി നിശ്ചയിച്ചതിനാൽ, അത് ഞായറാഴ്ച ആകാനുള്ള സാധ്യത 0 ആണ്." },
+                    { text: "എന്നാൽ ചോദ്യം '2024 ഫെബ്രുവരിയിലെ ഒരു ദിവസം ക്രമരഹിതമായി തിരഞ്ഞെടുത്താൽ ഞായറാഴ്ച ആകാനുള്ള സാധ്യത' എന്നാണ് അർത്ഥമാക്കുന്നതെങ്കിൽ, ഫെബ്രുവരി 2024-ൽ 29 ദിവസവും 4 ഞായറാഴ്ചകളുമുണ്ട്." },
+                    { text: "അപ്പോൾ P(ഞായർ) = 4/29 (ഓപ്ഷനുകളിൽ ഇല്ല)." },
+                    { text: "<strong>ചോദ്യത്തിന്റെ സന്ദർഭം പരിശോധിക്കുക.</strong> ക്രമരഹിതമായി തിരഞ്ഞെടുക്കുന്ന ഒരു ദിവസം ഞായറാഴ്ച ആകാനുള്ള സാധ്യതയാണ് ചോദിക്കുന്നതെങ്കിൽ, ഉത്തരം മാസത്തിലെ കലണ്ടറിനെ ആശ്രയിച്ചിരിക്കുന്നു." }
+                ]
+            },
+            {
+                id: 17,
+                title: "ചിത്രത്തിൽ വലിയ സമചതുരത്തിന്റെ ചുറ്റളവ് 32 യൂണിറ്റും ചെറിയ സമചതുരത്തിന്റെ ചുറ്റളവ് 20 യൂണിറ്റുമാണ്. ചിത്രത്തിൽ കണ്ണടച്ച് ഒരു കുത്തിട്ടാൽ അത് ഷേഡ് ചെയ്യാത്ത ഭാഗത്ത് ആകാനുള്ള സാധ്യത എന്താണ്?",
+                steps: [
+                    { text: "വലിയ സമചതുരത്തിന്റെ ചുറ്റളവ് = 32 ⇒ വശം = 8, വിസ്തീർണ്ണം = 64." },
+                    { text: "ചെറിയ സമചതുരത്തിന്റെ ചുറ്റളവ് = 20 ⇒ വശം = 5, വിസ്തീർണ്ണം = 25." },
+                    { text: "ഷേഡ് ചെയ്യാത്ത ഭാഗം = 64 − 25 = 39." },
+                    { text: "P(ഷേഡ് ചെയ്യാത്തത്) = 39/64." },
+                    { text: "<strong>ഉത്തരം: 39/64</strong>" }
+                ]
+            },
+            {
+                id: 18,
+                title: "ഒരു സഞ്ചിയിൽ 15 വെളുത്ത മുത്തുകളും 25 പച്ച മുത്തുകളും ഉണ്ട്. അതിൽ നിന്ന് ഒരു മുത്തെടുക്കുന്നു. (i) പച്ചയാകാനുള്ള സാധ്യതയെന്താണ്? (ii) വെളുത്തതാകാനുള്ള സാധ്യതയെന്താണ്? (iii) സഞ്ചിയിലേക്ക് എത്ര പച്ച മുത്തുകൾ കൂടി ഇട്ടാൽ വെളുത്ത മുത്ത് കിട്ടാനുള്ള സാധ്യത 1/3 ആകും?",
+                steps: [
+                    { text: "ആകെ മുത്തുകൾ = 15 + 25 = 40." },
+                    { text: "<strong>(i)</strong> P(പച്ച) = 25/40 = 5/8." },
+                    { text: "<strong>(ii)</strong> P(വെളുത്തത്) = 15/40 = 3/8." },
+                    { text: "<strong>(iii)</strong> x പച്ച മുത്തുകൾ കൂടി ഇട്ടാൽ ആകെ = 40 + x, വെളുത്തത് = 15." },
+                    { text: "15/(40+x) = 1/3 ⇒ 45 = 40 + x ⇒ x = 5." },
+                    { text: "<strong>ഉത്തരം: (i) 5/8, (ii) 3/8, (iii) 5 പച്ച മുത്തുകൾ</strong>" }
+                ]
+            },
+            {
+                id: 19,
+                title: "ഒരു ക്ലാസിൽ 30 ആൺകുട്ടികളും 20 പെൺകുട്ടികളും ഉണ്ട്. മറ്റൊരു ക്ലാസിൽ 25 ആൺകുട്ടികളും 20 പെൺകുട്ടികളും ഉണ്ട്. ഓരോ ക്ലാസിൽ നിന്നും ഓരോ കുട്ടിയെ തിരഞ്ഞെടുക്കുന്നു. (i) ആകെ ജോടികൾ? (ii) രണ്ടും ആൺകുട്ടികൾ ആകാനുള്ള സാധ്യത? (iii) ഒരു പെൺകുട്ടിയെങ്കിലും വരാനുള്ള സാധ്യത? (iv) ഒരു ആൺകുട്ടിയും ഒരു പെൺകുട്ടിയും ആകാനുള്ള സാധ്യത?",
+                steps: [
+                    { text: "<strong>(i)</strong> ആകെ ജോടികൾ = 50 × 45 = 2250." },
+                    { text: "<strong>(ii)</strong> രണ്ടും ആൺകുട്ടികൾ = 30 × 25 = 750. സാധ്യത = 750/2250 = 1/3." },
+                    { text: "<strong>(iii)</strong> ഒരു പെൺകുട്ടിയെങ്കിലും = 1 − P(രണ്ടും ആൺകുട്ടികൾ) = 1 − 1/3 = 2/3." },
+                    { text: "<strong>(iv)</strong> ഒരു ആൺകുട്ടിയും ഒരു പെൺകുട്ടിയും = (30×20 + 20×25)/2250 = (600 + 500)/2250 = 1100/2250 = 22/45." },
+                    { text: "<strong>ഉത്തരം: (i) 2250, (ii) 1/3, (iii) 2/3, (iv) 22/45</strong>" }
+                ]
+            },
+            {
+                id: 20,
+                title: "എല്ലാ രണ്ടക്ക സംഖ്യകളും കടലാസുകഷണങ്ങളിൽ എഴുതി ഒരു പെട്ടിയിലിട്ടു. ഇതിൽ നിന്നും ഒരെണ്ണം എടുത്താൽ (i) ഇതിലെ രണ്ടക്കങ്ങളും വ്യത്യസ്തമാകാനുള്ള സാധ്യത എന്താണ്? (ii) കിട്ടിയ സംഖ്യ ഒരു പൂർണ്ണവർഗ്ഗമാകാനുള്ള സാധ്യത എന്താണ്? (iii) കിട്ടിയ സംഖ്യ ഒരു ഇരട്ടസംഖ്യ ആകാനുള്ള സാധ്യത എന്താണ്?",
+                steps: [
+                    { text: "രണ്ടക്ക സംഖ്യകൾ: 10 മുതൽ 99 വരെ → 90 സംഖ്യകൾ." },
+                    { text: "<strong>(i)</strong> രണ്ടക്കങ്ങളും വ്യത്യസ്തമുള്ളവ: ആകെ − ഒരേ അക്കമുള്ളവ (11, 22, …, 99 = 9) = 90 − 9 = 81. സാധ്യത = 81/90 = 9/10." },
+                    { text: "<strong>(ii)</strong> 10-നും 99-നും ഇടയിലുള്ള പൂർണ്ണവർഗ്ഗങ്ങൾ: 16, 25, 36, 49, 64, 81 → 6. സാധ്യത = 6/90 = 1/15." },
+                    { text: "<strong>(iii)</strong> ഇരട്ട രണ്ടക്ക സംഖ്യകൾ: 10, 12, …, 98 → 45 സംഖ്യകൾ. സാധ്യത = 45/90 = 1/2." },
+                    { text: "<strong>ഉത്തരം: (i) 9/10, (ii) 1/15, (iii) 1/2</strong>" }
+                ]
+            }
+        ];
+
+        // ===================================================================
+        //  DOM REFERENCES
+        // ===================================================================
+        const selectEl = document.getElementById('questionSelect');
+        const quickContainer = document.getElementById('quickButtons');
+        const answerPanel = document.getElementById('answerPanel');
+
+        // ===================================================================
+        //  DROPDOWN നിർമ്മിക്കുക
+        // ===================================================================
+        questions.forEach((q, index) => {
+            const opt = document.createElement('option');
+            opt.value = index;
+            opt.textContent = `Q${q.id}. ${q.title.length > 70 ? q.title.substring(0, 70) + '…' : q.title}`;
+            selectEl.appendChild(opt);
+        });
+
+        // ===================================================================
+        //  ക്വിക്ക് നമ്പർ ബട്ടണുകൾ നിർമ്മിക്കുക
+        // ===================================================================
+        questions.forEach((q, index) => {
+            const btn = document.createElement('button');
+            btn.className = 'q-btn';
+            btn.textContent = q.id;
+            btn.dataset.index = index;
+            btn.addEventListener('click', () => selectQuestion(index));
+            quickContainer.appendChild(btn);
+        });
+
+        // ===================================================================
+        //  ചോദ്യം തിരഞ്ഞെടുക്കുക — ഡ്രോപ്പ്ഡൗൺ, ബട്ടണുകൾ, ഉത്തര പാനൽ അപ്ഡേറ്റ് ചെയ്യുക
+        // ===================================================================
+        function selectQuestion(index) {
+            selectEl.value = index;
+
+            document.querySelectorAll('.q-btn').forEach((btn, i) => {
+                btn.classList.toggle('active', i === index);
+            });
+
+            const q = questions[index];
+            let html = `<div class="question-title">Q${q.id}. ${q.title} <span class="tag">ഘട്ടം ഘട്ടമായി</span></div>`;
+
+            if (q.steps && q.steps.length) {
+                html += '<ul class="step-list">';
+                q.steps.forEach((step, i) => {
+                    html += `<li class="step-item">
+                        <div class="step-num">${i+1}</div>
+                        <div class="step-text">${step.text}${step.note ? `<div class="note">📌 ${step.note}</div>` : ''}</div>
+                    </li>`;
+                });
+                html += '</ul>';
+            } else {
+                html += '<div class="empty-msg">ഘട്ടങ്ങൾ ലഭ്യമല്ല.</div>';
+            }
+
+            answerPanel.innerHTML = html;
+
+            if (window.innerWidth < 700) {
+                answerPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        selectEl.addEventListener('change', (e) => {
+            selectQuestion(Number(e.target.value));
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            selectQuestion(0);
+        });
+    </script>
+</body>
+</html>
